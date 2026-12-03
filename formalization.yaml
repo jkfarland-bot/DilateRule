@@ -1,0 +1,166 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "DilateRule: the finite layer of the dilate rule for incomplete Gauss sums"
+  description: >-
+    For an odd prime p let psi(x) = e(x/p) on ZMod p, S(a) = sum_{n=1}^{(p-1)/2} (-1)^n psi(2^{-1} a n^2), y(a) =
+    Im S(a)/sqrt p and rho the Legendre symbol. The development proves the sign form e(h n^2/2p) = (-1)^n psi(2^{-1} h n^2)
+    for odd h; S(-a) = conj S(a) and the vanishing of odd moments of dilates; the Fourier coefficients
+    sum_a S(a) chi^{-1}(a) = chi^{-1}(2) tau(chi^{-1}) H(chi^2); the orthogonality kernel and odd-character orthogonality;
+    the exact truncated dual form sum_{chi odd} chi(8) tau(chi rho) (sum_b w(b) chi^{-1}(b)^2) chi(a) =
+    ((p-1)/2) rho(2a) sum_b w(b) (psi(X_b) - rho(-1) psi(-X_b)); the dilate mechanism, by which dilations enter averaged
+    products only through rho(prod j_i); the 2-adic constraint (sum s_i b_i^2/j_i = 0 forces sum s_i j_i = 0 mod 8);
+    the reduction of coincidences mod p to rational ones in small boxes; the vanishing of the coincidence sums of
+    (1, 1, 1, q) for q = 5 mod 8; and the second-order constants chi_4(m)/(4m).
+  authors:
+    - "Joseph S. Farland"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Joseph S. Farland"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11L05", "11L03", "11K65", "68V20"]
+
+sources:
+  - title: "Mixed moments of dilated incomplete Gauss sums: the dilate rule, coincidence sums, and a 2-adic constraint"
+    authors:
+      - "Joseph S. Farland"
+    type: "article"
+    location: "Preprint, Zenodo, 2026"
+    relationship: "formalizes"
+    note: >-
+      The companion note. Formalized: Lemmas 2.1, 2.2 and 2.5, Proposition 2.3, Theorem 2.6, Proposition 2.7, Lemmas 3.1
+      and 3.2, Corollary 3.4(1) and (2), Proposition 3.6. Not formalized: Lemma 2.4 (quarter sums through L(1, .) and
+      Hasse-Davenport), Lemmas 3.3 and 4.1, the uniform bound of Fiedler, Jurkat and Korner, Corollary 3.4(3), and the
+      assembly of Theorem 1.1 and Corollaries 1.2 and 1.3.
+    license: "CC-BY-4.0"
+    author_endorsement: "participated"
+
+status:
+  scope: >-
+    Formalized: the finite layer of the dilate rule (sign form, symmetry, Fourier coefficients, orthogonality, the exact
+    truncated dual form, the dilate mechanism, the 2-adic constraint, small boxes, the vanishing criterion and the
+    second-order constants). Not formalized: the analytic steps (L-values, Hasse-Davenport, tail and uniform bounds,
+    absolute convergence) and the limit theorem itself.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude (Anthropic)"]
+      framework: "Claude.ai with code execution"
+      tool_setup: >-
+        AI-assisted: the Lean code was drafted and repaired by Claude against the note's statements and proofs,
+        compiled locally with lake, and checked with Palomar's lake comparator script.
+      cost:
+        wall_time: "about two hours"
+        spend_usd: "subscription-based"
+        hardware: "API-only plus a cloud container"
+      prompting_notes: "The model was asked to formalize the note's finite statements without sorry or native_decide."
+  spend_usd: "subscription-based"
+  notes: >-
+    The author chose the scope: the finite identities on which the proof of the dilate rule rests, with the analytic
+    steps left on paper.
+
+fidelity:
+  divergences: >-
+    psi is ZMod.stdAddChar; characters are MulChar (ZMod p) C, and the sum over odd characters is the sum over all
+    characters weighted by (1 - chi(-1))/2. S is defined on ZMod p by its sign form; S_eq_gauss identifies it with the
+    incomplete Gauss sum at odd h. The truncated dual form is stated for arbitrary weights w and a finite set B of
+    integers prime to p; the paper takes w(b) = chi_4(b)/b on the odd b <= Y. The coincidence sum coinc uses rational
+    equality and ZMod.chi_4. The second-order constant is stated as a HasSum for the sum over odd b; the identification
+    with the coincidence sums is coinc_two_nonsquare and coinc_two_square.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Joseph S. Farland"
+  notes: >-
+    The definitions in Challenge.lean are copied verbatim from the development and compared by Comparator, bodies
+    included. Section 6 of the note lists the statement that each theorem of Challenge.lean formalizes. The scripts in
+    numerics/ check the statements over a finite range; they are not part of the formal verification. No external
+    referee has reviewed the note or the formalization.
+
+alignment:
+  namespace: "DilateRule"
+  statements:
+    - source: "Lemma 2.1"
+      lean: "DilateRule.sign_form"
+      module: "Challenge"
+      status: "proved"
+    - source: "Lemma 2.1: S is the incomplete Gauss sum"
+      lean: "DilateRule.S_eq_gauss"
+      module: "Challenge"
+      status: "proved"
+    - source: "Lemma 2.2: conjugation"
+      lean: "DilateRule.S_neg"
+      module: "Challenge"
+      status: "proved"
+    - source: "Lemma 2.2: y is odd"
+      lean: "DilateRule.y_neg"
+      module: "Challenge"
+      status: "proved"
+    - source: "Lemma 2.2: odd moments"
+      lean: "DilateRule.odd_moment"
+      module: "Challenge"
+      status: "proved"
+    - source: "Proposition 2.3"
+      lean: "DilateRule.fourier_coeff"
+      module: "Challenge"
+      status: "proved"
+    - source: "Lemma 2.5: the kernel"
+      lean: "DilateRule.kernel"
+      module: "Challenge"
+      status: "proved"
+    - source: "Lemma 2.5: odd orthogonality"
+      lean: "DilateRule.odd_orth"
+      module: "Challenge"
+      status: "proved"
+    - source: "Theorem 2.6: one frequency"
+      lean: "DilateRule.dual_kernel"
+      module: "Challenge"
+      status: "proved"
+    - source: "Theorem 2.6"
+      lean: "DilateRule.dual_form"
+      module: "Challenge"
+      status: "proved"
+    - source: "Proposition 2.7"
+      lean: "DilateRule.dilate_mechanism"
+      module: "Challenge"
+      status: "proved"
+    - source: "Lemma 3.1"
+      lean: "DilateRule.two_adic"
+      module: "Challenge"
+      status: "proved"
+    - source: "Lemma 3.2"
+      lean: "DilateRule.small_coincidence"
+      module: "Challenge"
+      status: "proved"
+    - source: "Corollary 3.4(1)"
+      lean: "DilateRule.coinc_eq_zero"
+      module: "Challenge"
+      status: "proved"
+    - source: "Corollary 3.4(2)"
+      lean: "DilateRule.coinc_one_one_one"
+      module: "Challenge"
+      status: "proved"
+    - source: "Proposition 3.6: non-square j"
+      lean: "DilateRule.coinc_two_nonsquare"
+      module: "Challenge"
+      status: "proved"
+    - source: "Proposition 3.6: square j"
+      lean: "DilateRule.coinc_two_square"
+      module: "Challenge"
+      status: "proved"
+    - source: "Proposition 3.6: the sum over odd b"
+      lean: "DilateRule.hasSum_odd_inv_sq"
+      module: "Challenge"
+      status: "proved"
+    - source: "Proposition 3.6: the constant"
+      lean: "DilateRule.second_order"
+      module: "Challenge"
+      status: "proved"

@@ -1,0 +1,29 @@
+{
+  "title": "DilateRule: a Lean 4 formalization of the finite layer of the dilate rule for incomplete Gauss sums",
+  "upload_type": "software",
+  "creators": [
+    {
+      "name": "Farland, Joseph S.",
+      "orcid": "0009-0007-6809-804X"
+    }
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/jkfarland-bot/DilateRule",
+      "relation": "isSupplementTo",
+      "scheme": "url",
+      "resource_type": "software"
+    }
+  ],
+  "license": "Apache-2.0",
+  "keywords": [
+    "Lean 4",
+    "Mathlib",
+    "incomplete Gauss sums",
+    "Gauss sums",
+    "Dirichlet characters",
+    "formal verification"
+  ],
+  "description": "Lean 4 / Mathlib formalization accompanying the note 'Mixed moments of dilated incomplete Gauss sums: the dilate rule, coincidence sums, and a 2-adic constraint'. For an odd prime p and odd h, S(h) = sum_{n<=(p-1)/2} e(h n^2/2p) and y(h) = Im S(h)/sqrt p. The note proves that for even k and odd j_1, ..., j_k the mixed moment of the dilates y(j_i h) is c(j) (p/q(j)) + O(p^{-1/4+eps}), with q(j) the squarefree kernel of the product and c(j) an absolutely convergent coincidence sum. The formalization proves the finite layer: the sign form; S(-a) = conj S(a) and the vanishing of odd moments; the Fourier coefficients chi^{-1}(2) tau(chi^{-1}) H(chi^2); orthogonality; the exact truncated dual form; the dilate mechanism, by which dilations enter averaged products only through the Legendre symbol of their product; the 2-adic constraint sum s_i j_i = 0 mod 8 for coincidences; small boxes; the vanishing of c(1,1,1,q) for q = 5 mod 8; and the second-order constants chi_4(m)/(4m). Statements are checked against the proofs by Lean's comparator and replayed in the Lean, nanoda and con-ron kernels. No sorry, no native_decide; standard axioms only.",
+  "notes": "AI assistance: the Lean code and the scripts in the folder numerics were drafted and repaired by Claude (Anthropic), an AI model, and compiled locally with lake. Every proof is checked by the Lean kernel, and Lean's comparator checks the statements against the proofs. The author, Joseph S. Farland, chose the scope, directed the work, and is responsible for the contents. No external human reviewer has checked the formalization."
+}

@@ -1,0 +1,32 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "DilateRule.sign_form",
+    "DilateRule.S_eq_gauss",
+    "DilateRule.S_neg",
+    "DilateRule.y_neg",
+    "DilateRule.odd_moment",
+    "DilateRule.fourier_coeff",
+    "DilateRule.kernel",
+    "DilateRule.odd_orth",
+    "DilateRule.dual_kernel",
+    "DilateRule.dual_form",
+    "DilateRule.dilate_mechanism",
+    "DilateRule.two_adic",
+    "DilateRule.small_coincidence",
+    "DilateRule.coinc_eq_zero",
+    "DilateRule.coinc_one_one_one",
+    "DilateRule.coinc_two_nonsquare",
+    "DilateRule.coinc_two_square",
+    "DilateRule.hasSum_odd_inv_sq",
+    "DilateRule.second_order"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

@@ -1,0 +1,11 @@
+sign form: 528 cases, failures 0
+S(-a) = conj S(a): 12 cases, failures 0
+Fourier coefficients: 264 cases, failures 0
+kernel: 276 cases, failures 0
+odd orthogonality: 264 cases, failures 0
+dual kernel: 7704 cases, failures 0
+dilate mechanism: 720 cases, failures 0
+2-adic constraint (solutions found): 124052 cases, failures 0
+c(1,1,1,q) = 0 for q = 5 mod 8 (no coincidences): 8 cases, failures 0
+coincidences of (1,j): 100 cases, failures 0
+second-order constant (partial sum, tail < 1e-5): 6 cases, failures 0
