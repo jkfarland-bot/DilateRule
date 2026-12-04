@@ -28,7 +28,7 @@ sources:
     authors:
       - "Joseph S. Farland"
     type: "article"
-    location: "Preprint, Zenodo, 2026"
+    location: "Preprint, Zenodo, 2026; doi:10.5281/zenodo.24805336"
     relationship: "formalizes"
     note: >-
       The companion note. Formalized: Lemmas 2.1, 2.2 and 2.5, Proposition 2.3, Theorem 2.6, Proposition 2.7, Lemmas 3.1

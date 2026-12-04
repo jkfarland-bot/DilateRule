@@ -1,7 +1,11 @@
 # DilateRule
 
 Lean 4 / Mathlib formalization accompanying J. S. Farland, *Mixed moments of dilated incomplete Gauss sums: the dilate
-rule, coincidence sums, and a 2-adic constraint* (preprint, Zenodo, 2026).
+rule, coincidence sums, and a 2-adic constraint* (preprint, Zenodo, 2026,
+[doi:10.5281/zenodo.24805336](https://doi.org/10.5281/zenodo.24805336)).
+
+Software DOI (all versions): [10.5281/zenodo.24802705](https://doi.org/10.5281/zenodo.24802705); v1.0.0:
+[10.5281/zenodo.24802706](https://doi.org/10.5281/zenodo.24802706).
 
 For an odd prime `p` let `ψ(x) = e(x/p)` on `ZMod p`, `S(a) = ∑_{n=1}^{(p-1)/2} (-1)^n ψ(2⁻¹ a n²)` (for odd `h` this is the
 incomplete Gauss sum `∑ e(h n²/2p)`), `y(a) = Im S(a)/√p`, and `ρ` the Legendre symbol. The paper proves the **dilate

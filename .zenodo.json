@@ -9,6 +9,12 @@
   ],
   "related_identifiers": [
     {
+      "identifier": "10.5281/zenodo.24805336",
+      "relation": "isSupplementTo",
+      "scheme": "doi",
+      "resource_type": "publication-preprint"
+    },
+    {
       "identifier": "https://github.com/jkfarland-bot/DilateRule",
       "relation": "isSupplementTo",
       "scheme": "url",
