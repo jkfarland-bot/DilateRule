@@ -19,18 +19,35 @@ layer.
 - `S_neg`, `y_neg`, `odd_moment`: `S(-a) = conj S(a)`, `y(-a) = -y(a)`, and every odd moment of dilates vanishes.
 - `fourier_coeff`: `∑_a S(a) χ⁻¹(a) = χ⁻¹(2) τ(χ⁻¹) H(χ²)`, with `H(η) = ∑_{n ≤ (p-1)/2} (-1)^n η(n)`.
 - `kernel`, `odd_orth`: `∑_{a ≠ 0} ψ(a⁻¹ Z) = p [Z = 0] - 1`, and orthogonality of the odd characters.
-- `dual_kernel`, `dual_form`: the exact truncated dual form
+- `dual_kernel`, `dual_form`: the exact truncated dual form: for `a ≢ 0 (mod p)`, a finite set `B` of natural numbers
+  with `b ≢ 0 (mod p)` for every `b ∈ B`, and any weights `w`,
   `∑_{χ odd} χ(8) τ(χρ) (∑_b w(b) χ⁻¹(b)²) χ(a) = ((p-1)/2) ρ(2a) ∑_b w(b) (ψ(X_b) - ρ(-1) ψ(-X_b))`, `X_b = b²(8a)⁻¹`.
-- `dilate_mechanism`: for even `k`, `∑_{a ≠ 0} ∏_i ρ(2 j_i a) ψ(s_i b_i² (8 j_i a)⁻¹) = ρ(∏ j_i) (p [∑ s_i b_i² j_i⁻¹ = 0] - 1)`.
-- `two_adic`: if `∑ s_i b_i²/j_i = 0` with `b_i`, `j_i` odd and `s_i = ±1`, then `∑ s_i j_i ≡ 0 (mod 8)` and
-  `k - 2c + 2n ≡ 0 (mod 4)`.
-- `small_coincidence`: in a box with `|∑ s_i b_i² ∏_{l≠i} j_l| < p`, a coincidence mod `p` is a coincidence in `ℚ`.
-- `coinc_eq_zero`, `coinc_one_one_one`: the vanishing criterion for the truncated coincidence sums `coinc j s Y`, and
-  `coinc (1, 1, 1, q) s Y = 0` for every truncation `Y` when `q ≡ 5 (mod 8)`.
-- `coinc_two_nonsquare`: `coinc (1, j) s Y = 0` for every truncation `Y` when `j` is not a square.
-- `coinc_two_square`: for `j = m²` the coincidence equation `b₁² - b₂²/m² = 0` holds exactly when `b₂ = m b₁`.
-- `hasSum_odd_inv_sq`, `second_order`: the evaluation of the odd-index series
-  `(2/π²) ∑_{b odd} χ₄(b) χ₄(mb)/(m b²) = χ₄(m)/(4m)` for odd `m`.
+- `dilate_mechanism`: for even `k` and any residues `j_i`, `b_i`, `s_i` modulo `p`,
+  `∑_{a ≠ 0} ∏_i ρ(2 j_i a) ψ(s_i b_i² (8 j_i a)⁻¹) = ρ(∏ j_i) (p [∑ s_i b_i² j_i⁻¹ = 0] - 1)`. When every `j_i` is
+  nonzero modulo `p`, the dilations enter through the factor `ρ(∏ j_i)` and through the coincidence test
+  `∑ s_i b_i² j_i⁻¹ ≡ 0 (mod p)`, which decides the value. When some `j_i` is zero modulo `p`, both sides are `0` (every
+  summand and the factor `ρ(∏ j_i)` vanish, Lean taking `0⁻¹ = 0`), so the identity says nothing about the coincidence
+  test.
+- `two_adic`: if `∑ s_i b_i²/j_i = 0` in `ℚ` with `b_i`, `j_i` odd integers and `s_i = ±1`, then `∑ s_i j_i ≡ 0 (mod 8)`
+  and `k - 2c + 2n ≡ 0 (mod 4)`, where `c` is the number of `i` with `j_i ≡ 3 (mod 4)` and `n` the number with
+  `s_i = -1`.
+- `small_coincidence`: for integers `s_i`, `b_i`, `j_i` with every `j_i` nonzero modulo `p` and
+  `|∑ s_i b_i² ∏_{l≠i} j_l| < p`, `∑ s_i b_i² j_i⁻¹ ≡ 0 (mod p)` holds exactly when `∑ s_i b_i²/j_i = 0` in `ℚ`. The
+  condition `p ∤ j_i` is needed: with one term, `j_1 = p` and `s_1 = b_1 = 1`, the bound holds but the modular sum is
+  `0` while the rational sum is `1/p`.
+- `coinc_eq_zero`: the vanishing criterion. Let `j = (j_1, ..., j_k)` have positive length and odd entries, and
+  suppose that every sign vector `t ∈ {-1, 1}^k` with `∑ t_i j_i ≡ 0 (mod 8)` has all signs equal. Then
+  `coinc j s Y = 0` for every sign vector `s ∈ {-1, 1}^k` and every truncation `Y`. Without the sign condition this
+  fails: for `j = (1, 1)`, `s = (1, -1)` and `Y = 1`, the tuple `(1, 1)` contributes `1`.
+- `coinc_one_one_one`: `coinc (1, 1, 1, q) s Y = 0` for every sign vector `s ∈ {-1, 1}⁴` and every truncation `Y`,
+  when `q ≡ 5 (mod 8)`.
+- `coinc_two_nonsquare`: `coinc (1, j) s Y = 0` for every sign vector `s ∈ {-1, 1}²` and every truncation `Y`, when
+  `j` is not a square.
+- `coinc_two_square`: for `j = m²` with `m ≥ 1` and natural numbers `b₁`, `b₂`, the coincidence equation
+  `b₁² - b₂²/m² = 0` holds exactly when `b₂ = m b₁`.
+- `hasSum_odd_inv_sq`: `∑_{b odd} 1/b² = π²/8`.
+- `second_order`: the evaluation of the odd-index series `(2/π²) ∑_{b odd} χ₄(b) χ₄(mb)/(m b²) = χ₄(m)/(4m)` for odd
+  `m`.
 
 The limiting conclusions are proved in the companion note, not in Lean: that `c(1, 1, 1, q) = 0` as a limit, that the
 square-dilate coincidence sum equals the series of `second_order`, and that `lim E y₁ y_{m²} = χ₄(m)/(4m)`.
