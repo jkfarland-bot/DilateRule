@@ -25,9 +25,15 @@ layer.
 - `two_adic`: if `∑ s_i b_i²/j_i = 0` with `b_i`, `j_i` odd and `s_i = ±1`, then `∑ s_i j_i ≡ 0 (mod 8)` and
   `k - 2c + 2n ≡ 0 (mod 4)`.
 - `small_coincidence`: in a box with `|∑ s_i b_i² ∏_{l≠i} j_l| < p`, a coincidence mod `p` is a coincidence in `ℚ`.
-- `coinc_eq_zero`, `coinc_one_one_one`: the vanishing criterion, and `c(1, 1, 1, q) = 0` for `q ≡ 5 (mod 8)`.
-- `coinc_two_nonsquare`, `coinc_two_square`, `hasSum_odd_inv_sq`, `second_order`: the second-order coincidences and
-  constants, `lim E y₁ y_{m²} = χ₄(m)/(4m)`.
+- `coinc_eq_zero`, `coinc_one_one_one`: the vanishing criterion for the truncated coincidence sums `coinc j s Y`, and
+  `coinc (1, 1, 1, q) s Y = 0` for every truncation `Y` when `q ≡ 5 (mod 8)`.
+- `coinc_two_nonsquare`: `coinc (1, j) s Y = 0` for every truncation `Y` when `j` is not a square.
+- `coinc_two_square`: for `j = m²` the coincidence equation `b₁² - b₂²/m² = 0` holds exactly when `b₂ = m b₁`.
+- `hasSum_odd_inv_sq`, `second_order`: the evaluation of the odd-index series
+  `(2/π²) ∑_{b odd} χ₄(b) χ₄(mb)/(m b²) = χ₄(m)/(4m)` for odd `m`.
+
+The limiting conclusions are proved in the companion note, not in Lean: that `c(1, 1, 1, q) = 0` as a limit, that the
+square-dilate coincidence sum equals the series of `second_order`, and that `lim E y₁ y_{m²} = χ₄(m)/(4m)`.
 
 `Challenge.lean` restates the definitions and the statements; `Solution.lean` imports the proofs in `DilateRule/`.
 Lean's comparator checks the statements against the proofs, which are replayed in the Lean, nanoda and con-ron kernels
